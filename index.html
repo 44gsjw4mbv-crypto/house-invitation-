@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Housewarming Invitation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background: radial-gradient(circle at top,#f7ecff,#ffffff);
+    font-family:'Playfair Display',serif;
+    overflow-x:hidden;
+}
+
+/* Animated golden border */
+.wrapper{
+    max-width:760px;
+    margin:30px auto;
+    padding:6px;
+    background:linear-gradient(270deg,#d4af37,#f9e27d,#d4af37);
+    background-size:400% 400%;
+    animation:borderGlow 6s ease infinite;
+}
+
+@keyframes borderGlow{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* Card */
+.card{
+    background:#fff;
+    padding:40px 25px;
+    text-align:center;
+}
+
+/* Text */
+.header{
+    font-size:15px;
+    letter-spacing:3px;
+    color:#7b6b8f;
+}
+
+.title{
+    font-size:42px;
+    margin:10px 0;
+    color:#4a2b63;
+}
+
+.hosted{
+    font-family:'Great Vibes',cursive;
+    font-size:36px;
+    color:#6a4f85;
+}
+
+.details{
+    font-size:18px;
+    color:#555;
+    line-height:1.7;
+    margin-top:15px;
+}
+
+/* House image */
+.house-img{
+    margin:25px auto;
+    width:90%;
+    max-width:420px;
+    border:6px solid #d4af37;
+    box-shadow:0 12px 25px rgba(0,0,0,0.25);
+}
+
+.house-img img{
+    width:100%;
+    display:block;
+}
+
+/* Countdown */
+.countdown{
+    margin:25px 0;
+    font-size:20px;
+    color:#4a2b63;
+    font-weight:bold;
+}
+
+/* Button */
+.map-btn{
+    display:inline-block;
+    margin-top:22px;
+    padding:14px 28px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#c6a9e6,#8f6bbf);
+    color:#fff;
+    text-decoration:none;
+    font-size:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Footer */
+.footer{
+    margin-top:25px;
+    font-size:15px;
+    color:#666;
+}
+
+/* Flower animation */
+.flower{
+    position:fixed;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-60px) rotate(0deg);}
+    100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Music button */
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#c6a9e6,#8f6bbf);
+    border:none;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="card">
+
+    <div class="header">PLEASE JOIN US FOR</div>
+    <div class="title">HOUSEWARMING CEREMONY</div>
+
+    <div class="header">HOSTED BY</div>
+    <div class="hosted">Dr. Pratima & Mr. Chandreshwar</div>
+
+    <!-- House Image -->
+    <div class="house-img">
+        <img src="house.jpg" alt="Our New Home">
+    </div>
+
+    <div class="details">
+        On Saturday, <b>14th February 2026</b><br>
+        Time: <b>05:00 PM</b>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown" id="countdown"></div>
+
+    <div class="details">
+        Kesar Vihar Colony, Road No.-3,<br>
+        Pole Number-32, Tonko Road,<br>
+        Hatia, Ranchi – 834003
+    </div>
+
+    <a class="map-btn" target="_blank"
+       href="https://maps.app.goo.gl/VEmhcjx1qDyeLcy59?g_st=ipc">
+       📍 View Location
+    </a>
+
+    <div class="footer">
+        Mobile No: 9431707155 · 7261827643
+    </div>
+
+</div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<script>
+/* Flowers */
+function createFlower(){
+    const f=document.createElement("div");
+    f.className="flower";
+    f.innerHTML="🌸";
+    f.style.left=Math.random()*100+"vw";
+    f.style.animationDuration=(Math.random()*3+5)+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),8000);
+}
+setInterval(createFlower,300);
+
+/* Music */
+const music=document.getElementById("bgMusic");
+let playing=false;
+function toggleMusic(){
+    if(!playing){music.play();playing=true;}
+    else{music.pause();playing=false;}
+}
+document.addEventListener("click",()=>{
+    if(!playing){music.play();playing=true;}
+},{once:true});
+
+/* Countdown */
+const eventDate = new Date("February 14, 2026 17:00:00").getTime();
+const timer = setInterval(()=>{
+    const now = new Date().getTime();
+    const diff = eventDate - now;
+    if(diff < 0){
+        document.getElementById("countdown").innerHTML = "🎉 Event Started 🎉";
+        clearInterval(timer);
+        return;
+    }
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m = Math.floor((diff%(1000*60*60))/(1000*60));
+    const s = Math.floor((diff%(1000*60))/1000);
+    document.getElementById("countdown").innerHTML =
+        `⏳ ${d} Days ${h} Hours ${m} Minutes ${s} Seconds`;
+},1000);
+</script>
+
+</body>
+</html>
